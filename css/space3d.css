@@ -1,0 +1,234 @@
+/* =============================================================================
+   SPACE3D MODE — styles for the full-3D "dive through space" experience.
+   Only applies when <html> carries .mode-3d (set by the bootstrap script and
+   confirmed by js/space3d.js). Without it the site renders classically.
+   ============================================================================= */
+
+/* native scroll must be instant — the warp engine does its own easing */
+html.mode-3d { scroll-behavior: auto; }
+
+/* the classic 2D canvas + synth grid are replaced by the WebGL stage */
+html.mode-3d #space-canvas,
+html.mode-3d .grid-floor { display: none; }
+
+/* prevent a flash of the classic layout before the engine re-homes sections
+   (rule stops matching the moment sections move out of <main>) */
+html.mode-3d main .section { visibility: hidden; }
+
+#gl-stage { position: fixed; inset: 0; z-index: -3; display: block; }
+
+/* ---------- 3D viewport + flying panels ---------- */
+#warp-viewport {
+  position: fixed; inset: 0; z-index: 1;
+  perspective: 1200px; perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
+  overflow: hidden; pointer-events: none;
+}
+.warp-panel {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.warp-panel.off { display: none; }
+.warp-panel.live { pointer-events: auto; }
+.warp-inner { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+
+/* reveals hold until the camera actually arrives at the station */
+html.mode-3d .warp-panel:not(.arrived) .reveal.in {
+  opacity: 0; transform: translateY(38px);
+}
+
+/* the scroll spacer that gives the document its travel length */
+#warp-track { width: 1px; visibility: hidden; pointer-events: none; }
+
+/* HERO fits on a single screen in 3D mode: drop the 100vh min-height + heavy
+   padding so the engine vertically centres the whole landing in one page */
+html.mode-3d .hero {
+  min-height: 0;
+  padding-top: 84px;
+  padding-bottom: 32px;
+}
+html.mode-3d .hero-grid { gap: 36px; align-items: center; }
+html.mode-3d .hero-stats { margin-top: 26px; }
+html.mode-3d .hero-socials { margin-top: 20px; }
+
+/* =============================================================================
+   NAVBAR (3D mode) — no background plate, brighter link text
+   ============================================================================= */
+html.mode-3d .nav,
+html.mode-3d .nav.scrolled {
+  background: transparent;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-bottom: 0;
+}
+html.mode-3d .nav-links a {
+  color: var(--white);
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(5, 1, 13, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+html.mode-3d .nav-links a:hover,
+html.mode-3d .nav-links a.active {
+  color: var(--cyan);
+  text-shadow: 0 0 14px rgba(33, 212, 253, 0.6), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* =============================================================================
+   LIGHT GLASS — every text box reads cleanly over the busy 3D space
+   ============================================================================= */
+html.mode-3d .glass,
+html.mode-3d .project-card,
+html.mode-3d .planet-system,
+html.mode-3d .pstrip-item {
+  background: rgba(11, 7, 27, 0.78);
+  backdrop-filter: blur(42px) saturate(140%);
+  -webkit-backdrop-filter: blur(42px) saturate(140%);
+  border: 1px solid rgba(195, 175, 255, 0.26);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(120, 90, 200, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* project tiles: strong frosted-glass plate. NOTE: backdrop-filter cannot
+   sample the WebGL canvas through the perspective/preserve-3d warp panels
+   (the canvas isn't in the tile's backdrop), so the frosted look is built
+   from a dense translucent gradient + sheen + rim instead of a live blur —
+   this keeps the 7 tiles standing strongly off the asteroid field. */
+html.mode-3d .project-card {
+  background:
+    linear-gradient(157deg, rgba(46, 32, 82, 0.62) 0%, rgba(9, 5, 22, 0.93) 55%),
+    rgba(9, 5, 22, 0.93);
+  backdrop-filter: blur(52px) saturate(150%);      /* honoured where supported */
+  -webkit-backdrop-filter: blur(52px) saturate(150%);
+  border: 1px solid rgba(200, 180, 255, 0.3);
+  box-shadow:
+    0 24px 76px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(130, 100, 210, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 40px rgba(120, 90, 200, 0.08);
+}
+html.mode-3d .project-card:hover {
+  border-color: rgba(33, 212, 253, 0.5);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(33, 212, 253, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+html.mode-3d .pc-blurb { color: #c7c0e6; }
+html.mode-3d .pc-tag {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* =============================================================================
+   STATION RAIL  (right edge: one dot per station, click to warp)
+   ============================================================================= */
+#station-rail {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+  z-index: 60; display: flex; flex-direction: column; gap: 11px;
+}
+#station-rail button {
+  position: relative; width: 12px; height: 12px; padding: 0;
+  border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--glass-brd); background: rgba(255, 255, 255, 0.1);
+  transition: 0.25s var(--ease);
+}
+#station-rail button:hover { border-color: var(--cyan); transform: scale(1.25); }
+#station-rail button.active {
+  background: var(--cyan); border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+@media (max-width: 760px) {
+  /* the typing role rotator wraps to 2 lines on narrow screens — reserve the
+     space so the hero panel height doesn't oscillate while it types */
+  html.mode-3d .hero-role { min-height: 3.4em; }
+  #station-rail { right: 8px; gap: 9px; }
+  #station-rail button { width: 9px; height: 9px; }
+}
+
+/* =============================================================================
+   COURSEWORK ROCKET — 3D canvas replaces the 2D SVG in this box
+   ============================================================================= */
+html.mode-3d .rocket-wrap { width: 168px; height: 224px; }
+html.mode-3d .cw-rocket-canvas {
+  position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+  pointer-events: none;
+}
+
+/* =============================================================================
+   SCROLL CUE (landing page) — bigger + highlighted "dive in" prompt
+   ============================================================================= */
+html.mode-3d .scroll-cue {
+  bottom: 30px;
+  gap: 12px;
+  font-size: 1.05rem;
+  letter-spacing: 5px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 16px rgba(33, 212, 253, 0.65), 0 2px 4px rgba(0, 0, 0, 0.9);
+  padding: 6px 4px;
+  z-index: 70;                       /* sit above the warp panels */
+  pointer-events: auto;
+  animation: cueBob 2.2s var(--ease) infinite;
+  transition: transform 0.3s var(--ease), filter 0.3s var(--ease);
+}
+@keyframes cueBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* the mouse body — larger, glowing cyan ring with a pulsing halo */
+html.mode-3d .scroll-cue span {
+  width: 38px; height: 60px;
+  border: 2.5px solid var(--cyan);
+  border-radius: 22px;
+  box-shadow:
+    0 0 22px rgba(33, 212, 253, 0.55),
+    inset 0 0 14px rgba(33, 212, 253, 0.25);
+  animation: cuePulse 2.2s ease-in-out infinite;
+}
+@keyframes cuePulse {
+  0%, 100% { box-shadow: 0 0 22px rgba(33, 212, 253, 0.45), inset 0 0 14px rgba(33, 212, 253, 0.2); }
+  50%      { box-shadow: 0 0 34px rgba(33, 212, 253, 0.85), inset 0 0 18px rgba(33, 212, 253, 0.4); }
+}
+
+/* the wheel dot — bigger, brighter, travels further */
+html.mode-3d .scroll-cue span::before {
+  width: 6px; height: 12px;
+  top: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 10px var(--cyan), 0 0 4px #fff;
+  animation: cueDot 1.6s infinite;
+}
+@keyframes cueDot {
+  0%   { opacity: 0; top: 9px; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; top: 36px; }
+}
+
+/* hover: brighten + lift, and a downward chevron pops in to say "go deeper" */
+html.mode-3d .scroll-cue:hover {
+  color: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(33, 212, 253, 0.8));
+  transform: translateX(-50%) translateY(4px) scale(1.06);
+}
+html.mode-3d .scroll-cue::after {
+  content: "";
+  width: 14px; height: 14px;
+  border-right: 2.5px solid var(--cyan);
+  border-bottom: 2.5px solid var(--cyan);
+  transform: rotate(45deg);
+  margin-top: -2px;
+  filter: drop-shadow(0 0 8px rgba(33, 212, 253, 0.7));
+  animation: cueChevron 2.2s ease-in-out infinite;
+}
+@keyframes cueChevron {
+  0%, 100% { opacity: 0.35; transform: rotate(45deg) translate(-3px, -3px); }
+  50%      { opacity: 1;    transform: rotate(45deg) translate(0, 0); }
+}
+
+@media (max-width: 760px) {
+  html.mode-3d .scroll-cue { font-size: 0.92rem; bottom: 20px; }
+  html.mode-3d .scroll-cue span { width: 32px; height: 50px; }
+}

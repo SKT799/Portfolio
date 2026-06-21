@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Satyam Tripathi — AI/ML Research Engineer. LLM fine-tuning, explainable RAG, and interpretable retrieval. IBM Research - GRM(NLP), EMNLP 2026 author." />
+  <meta name="theme-color" content="#05010d" />
+  <title>Satyam Tripathi — AI / ML Research Engineer</title>
+
+  <!-- Fonts: Orbitron (display sci-fi), Space Grotesk (body), VT323 (retro terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/space3d.css" />
+
+  <!-- 3D-mode bootstrap: opt into the full-3D experience only when the device
+       can handle it (WebGL + motion OK). js/space3d.js confirms or rolls back. -->
+  <script>
+    (function () {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var c = document.createElement("canvas");
+        if (!(c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl"))) return;
+        document.documentElement.classList.add("mode-3d");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ===== COSMIC BACKGROUND LAYERS ===== -->
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ===== PRELOADER ===== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-core"></div>
+    <div class="loader-ring"></div>
+    <p class="loader-text">INITIALIZING&nbsp;UNIVERSE</p>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- ===== SCROLL PROGRESS (warp drive) ===== -->
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-mark">ST</span>
+      <span class="logo-text">SATYAM<i>TRIPATHI</i></span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-cv nav-cv" id="nav-cv" href="#" download>
+      <span>Download CV</span>
+    </a>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <i></i><i></i><i></i>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section id="hero" class="hero section">
+      <div class="hero-grid">
+        <div class="hero-left reveal">
+          <!-- <p class="eyebrow"><span class="dot"></span> AVAILABLE FOR AI / ML ROLES</p> -->
+          <h1 class="hero-name glitch" data-text="Satyam">Satyam</h1>
+          <p class="hero-role"><span id="role-rotator"></span><span class="caret">_</span></p>
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="hero-cv" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span>View My CV</span>
+            </a>
+            <a class="btn btn-ghost" href="#projects">
+              <span>Explore My Projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-socials" id="hero-socials"></div>
+
+          <ul class="hero-stats" id="hero-stats"></ul>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll down">
+        <span></span> SCROLL
+      </a>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section id="about" class="about section">
+      <div class="section-head reveal">
+        <span class="kicker">01 // ORIGIN</span>
+        <h2 class="section-title">About <em>Me</em></h2>
+      </div>
+      <div class="about-wrap">
+        <div class="about-card glass reveal">
+          <p>
+            I'm <strong>Satyam</strong>. I hold an integrated <strong>Bachelor's &amp; Master's in CS &amp; AI</strong>.
+            My research area revolves around <strong>large language models (LLMs), retrieval (RAG) &amp;
+            explainability and Computer Vision</strong> — making systems that are not only accurate but
+            <em>transparent</em> about why they answer the way they do.
+          </p>
+          <p>
+            At <strong>IBM Research</strong> I built dense passage retrieval and RAG pipelines for
+            interpretable, real-time IR using <strong>Dense Embedding Models</strong>, and co-authored a paper
+            under review at <strong>EMNLP 2026</strong>. My master's thesis, <strong>iDPR</strong>, bridges the
+            interpretability gap in dense retrieval.
+          </p>
+        </div>
+        <div class="about-side reveal">
+          <div class="info-pill glass"><span>Based in</span><strong id="about-loc"></strong></div>
+          <div class="info-pill glass"><span>Focus</span><strong>NLP · RAG · XAI · Computer Vision</strong></div>
+          <div class="info-pill glass"><span>Prev Role</span><strong>IBM Research - GRM in NLP &amp; IR</strong></div>
+          <div class="info-pill glass"><span>Degree</span><strong class="status-on">B.Tech in CS + M.Tech in AI </strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= EXPERIENCE ========================= -->
+    <section id="experience" class="experience section">
+      <div class="section-head reveal">
+        <span class="kicker">02 // TRAJECTORY</span>
+        <h2 class="section-title">My <em>Journey</em></h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ======================== PUBLICATIONS ======================== -->
+    <section id="publications" class="publications section">
+      <div class="section-head reveal">
+        <span class="kicker">03 // My Work</span>
+        <h2 class="section-title">Published <em>Research</em></h2>
+      </div>
+      <div class="pub-grid" id="pub-grid"></div>
+    </section>
+
+    <!-- ========================== PROJECTS ========================== -->
+    <section id="projects" class="projects section">
+      <div class="section-head reveal">
+        <span class="kicker">04 // My Inventions</span>
+        <h2 class="section-title">Project <em>Constellation</em></h2>
+        <p class="section-note">Seven worlds I've built. Hover to orbit, click <em>Watch Demo</em> for the flyby where available.</p>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <!-- =========================== SKILLS =========================== -->
+    <section id="skills" class="skills section">
+      <div class="section-head reveal">
+        <span class="kicker">05 // Tools &amp; Skills</span>
+        <h2 class="section-title"><em>Skills</em></h2>
+      </div>
+      <div class="solar-system" id="solar-system"></div>
+    </section>
+
+    <!-- ===================== EDUCATION + THESIS ===================== -->
+    <section id="education" class="education section">
+      <div class="section-head reveal">
+        <span class="kicker">06 // FOUNDATIONS</span>
+        <h2 class="section-title">Education &amp; <em>Thesis</em></h2>
+      </div>
+      <div class="edu-wrap" id="edu-wrap"></div>
+    </section>
+
+    <!-- ======================== CERTIFICATIONS ====================== -->
+    <section id="certifications" class="certifications section">
+      <div class="section-head reveal">
+        <span class="kicker">07 // CREDENTIALS</span>
+        <h2 class="section-title">Skill <em>Certifications</em></h2>
+        <p class="section-note">Verified credentials from NVIDIA, IBM and Google. Click any badge to verify.</p>
+      </div>
+      <div class="cert-grid" id="cert-grid"></div>
+    </section>
+
+    <!-- =========================== AWARDS =========================== -->
+    <section id="awards" class="awards section">
+      <div class="section-head reveal">
+        <span class="kicker">07 // ACCOLADES</span>
+        <h2 class="section-title">Achieve<em>ments</em></h2>
+      </div>
+      <div class="award-grid" id="award-grid"></div>
+    </section>
+
+    <!-- ======================= BEYOND THE CODE ====================== -->
+    <section id="beyond" class="beyond section">
+      <div class="section-head reveal">
+        <span class="kicker">09 // OFF-WORLD</span>
+        <h2 class="section-title">Extra<em>curriculars</em></h2>
+        <p class="section-note">What I do apart from coding.</p>
+      </div>
+      <div class="hobby-grid" id="hobby-grid"></div>
+      <div class="personal-strip" id="personal-strip"></div>
+    </section>
+
+    <!-- =========================== CONTACT ========================== -->
+    <section id="contact" class="contact section">
+      <div class="contact-card glass reveal">
+        <div class="section-head">
+          <span class="kicker">08 // My Contact</span>
+          <h2 class="section-title">Let's Build the <em>Future</em></h2>
+        </div>
+        <div class="contact-actions" id="contact-actions"></div>
+        <div class="contact-socials" id="contact-socials"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================== FOOTER =========================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">ST</span>
+      <p id="footer-line"></p>
+      <a href="#hero" class="to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/config.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/audio.js"></script>
+  <!-- Spaceship cursor disabled (using the simple system cursor). Re-enable by uncommenting:
+  <script src="js/cursor.js"></script> -->
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Full-3D space engine (Three.js r146 — classic build so it also works
+       from file://). If the CDN is unreachable, space3d.js falls back to the
+       classic 2D site automatically. -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
+  <script src="js/space3d.js"></script>
+</body>
+</html>
